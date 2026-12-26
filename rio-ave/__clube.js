@@ -313,4 +313,29 @@ window.CLUBE = {"nome": "Rio Ave", "liga": "Portugal A", "liga_rot": "Portugal A
     var s = document.createElement('script'); s.src = '/estudos/acoes_jogador.js'; s.onload = poe;
     window.addEventListener('load', function () { document.head.appendChild(s); setInterval(poe, 400); });
   })();
+
+  /* 11) só a ficha (26/12, 17h50, Henrique: abrir o detalhe do jogador na Análise de vídeo "igual ao app do Santa Cruz").
+         Com ?soficha=1 o app abre sem campo nem menus e espera a tela de fora mandar o jogador: {ficha:'nome - clube - liga'}.
+         Ao fechar no × ou no Esc avisa {ficha:'fechou'}. Não grava nada no campograma. */
+  (function () {
+    if (!/[?&]soficha=1/.test(location.search) || window.parent === window) return;
+    document.documentElement.classList.add('so-ficha');
+    var st = document.createElement('style');
+    st.textContent = 'html.so-ficha header.topo,html.so-ficha nav.abas,html.so-ficha nav.vn-sub,html.so-ficha #pgCampo>*:not(#ficha),html.so-ficha #btConsultaRapida,html.so-ficha #impTopo{display:none!important}';
+    (document.head || document.documentElement).appendChild(st);
+    var quer = null, aberta = false;
+    function diz(m) { window.parent.postMessage(m, location.origin); }
+    function base() { return typeof BASE !== 'undefined' && BASE.length > 1000 && typeof abrirFicha === 'function'; }
+    function tenta() {
+      if (!quer || !base()) return; var pk = quer; quer = null;
+      if (!BASE.some(function (x) { return primaryKey(x) === pk; })) { diz({ ficha: 'naoachei', pk: pk }); return; }
+      irParaAba('campo');
+      if (typeof fichaAtual !== 'undefined' && fichaAtual && primaryKey(fichaAtual) === pk) { aberta = true; diz({ ficha: 'abriu', pk: pk }); return; }
+      Promise.resolve(abrirFicha({ pk: pk })).then(function () { aberta = true; diz({ ficha: 'abriu', pk: pk }); });
+    }
+    window.addEventListener('message', function (e) { if (e.origin === location.origin && e.source === window.parent && e.data && e.data.ficha) { quer = e.data.ficha; tenta(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aberta && !document.querySelector('.modal.aberto,.modal.on') && typeof fecharFicha === 'function') fecharFicha(); });
+    setInterval(function () { tenta(); var f = document.getElementById('ficha'); if (aberta && f && f.classList.contains('oculta')) { aberta = false; diz({ ficha: 'fechou' }); } }, 200);
+    window.addEventListener('load', function () { diz({ ficha: 'pronto' }); });
+  })();
 })();

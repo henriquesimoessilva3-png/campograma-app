@@ -159,3 +159,10 @@ body:has(.modal.aberto) #btConsultaRapida, body:has(.modal.aberto) #btPrintAlta 
 /* 26/12: botão "campogramas" (com a estrela) no topo da ficha */
 #fiCg{display:inline-flex;align-items:center;white-space:nowrap}
 #fiCg .ajx{margin-right:7px}
+
+/* 26/12, 18h26 ("tá ficando embolado o título das colunas... tem que ajustar o tamanho deles quando embolar"): o título das colunas da
+   ficha mede a própria tabela (cqi) e encolhe junto com ela; sai da caixa alta e os números ganham um pedaço da barrinha */
+.sf-tec-grid .fi-linha.sf.sf6, .sf-col-fis .fi-linha.sf.sf6 { grid-template-columns: minmax(0, 3.35fr) minmax(0, .95fr) minmax(0, .74fr) repeat(3, minmax(0, .84fr)) !important; }
+.sf-tec-grid .fi-linha.sf.sf6.cab, .sf-col-fis .fi-linha.sf.sf6.cab { container-type: inline-size; letter-spacing: 0; text-transform: none; min-height: 1.5em; }
+.sf-tec-grid .fi-linha.sf.sf6.cab > span, .sf-col-fis .fi-linha.sf.sf6.cab > span { font-size: clamp(7px, 3.05cqi, 14px) !important; letter-spacing: 0; white-space: nowrap; }
+.sf-tec-grid .fi-linha.sf.sf6.cab > span::first-letter, .sf-col-fis .fi-linha.sf.sf6.cab > span::first-letter { text-transform: uppercase; }
