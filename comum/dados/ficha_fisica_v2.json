@@ -1,0 +1,666 @@
+{
+ "_doc": "Ficha física V2 da aba Físico e do raio ⚡. Gerado por gerar_ficha_fisica.py a partir do estudo em Santa Cruz V2/ (B1.md, B1_perfis.md, posicao_faixas.csv, base_fisico.csv). Não editar à mão.",
+ "piso": {
+  "passa": 27.0,
+  "limite": 26.5,
+  "campo": "psv",
+  "de": "B1.md, conclusão 2"
+ },
+ "intensidade": {
+  "campos": [
+   "spr_n",
+   "hi_n"
+  ],
+  "rot": [
+   "Sprints por 90",
+   "Ações de alta intensidade por 90"
+  ],
+  "de": "B1.md conclusão 1; B1_perfis.md §3"
+ },
+ "nota": "50% traço da posição + 50% intensidade, em percentil na Série B da posição (ED/EE: só traço; MEI: sem nota, só o piso). O piso não entra na nota: é selo à parte.",
+ "min_jogos": 5,
+ "posicoes": {
+  "ZD": {
+   "setor": "Zaga",
+   "intensidade": true,
+   "traco": [
+    {
+     "k": "expl",
+     "rot": "Arrancadas explosivas por 90",
+     "p25": 0.45,
+     "p50": 0.96,
+     "p75": 1.14,
+     "n_ref": 30,
+     "caminho": "direto"
+    },
+    {
+     "k": "obr_area",
+     "rot": "Corridas para a área (30 min com posse)",
+     "p25": 0.22,
+     "p50": 0.34,
+     "p75": 0.43,
+     "n_ref": 30,
+     "caminho": "percentil"
+    }
+   ]
+  },
+  "ZE": {
+   "setor": "Zaga",
+   "intensidade": true,
+   "traco": [
+    {
+     "k": "expl",
+     "rot": "Arrancadas explosivas por 90",
+     "p25": 0.45,
+     "p50": 0.96,
+     "p75": 1.14,
+     "n_ref": 30,
+     "caminho": "direto"
+    },
+    {
+     "k": "obr_area",
+     "rot": "Corridas para a área (30 min com posse)",
+     "p25": 0.22,
+     "p50": 0.34,
+     "p75": 0.43,
+     "n_ref": 30,
+     "caminho": "percentil"
+    }
+   ]
+  },
+  "LD": {
+   "setor": "Lateral",
+   "intensidade": true,
+   "traco": [
+    {
+     "k": "spr_n",
+     "rot": "Sprints por 90",
+     "p25": 9.31,
+     "p50": 10.41,
+     "p75": 11.19,
+     "n_ref": 19,
+     "caminho": "direto"
+    },
+    {
+     "k": "spn_c",
+     "rot": "Sprints com a bola (30 min)",
+     "p25": 5.36,
+     "p50": 6.08,
+     "p75": 6.54,
+     "n_ref": 19,
+     "caminho": "recalculada"
+    }
+   ]
+  },
+  "LE": {
+   "setor": "Lateral",
+   "intensidade": true,
+   "traco": [
+    {
+     "k": "obr_area",
+     "rot": "Corridas para a área (30 min com posse)",
+     "p25": 1.61,
+     "p50": 1.88,
+     "p75": 2.53,
+     "n_ref": 19,
+     "caminho": "percentil"
+    },
+    {
+     "k": "hi_c",
+     "rot": "Alta intensidade com a bola (m, 30 min)",
+     "p25": 391.82,
+     "p50": 437.11,
+     "p75": 476.13,
+     "n_ref": 19,
+     "caminho": "recalculada"
+    }
+   ]
+  },
+  "VOL": {
+   "setor": "Volante",
+   "intensidade": true,
+   "traco": [
+    {
+     "k": "expl",
+     "rot": "Arrancadas explosivas por 90",
+     "p25": 0.72,
+     "p50": 0.78,
+     "p75": 0.82,
+     "n_ref": 5,
+     "caminho": "direto"
+    },
+    {
+     "k": "hi_c",
+     "rot": "Alta intensidade com a bola (m, 30 min)",
+     "p25": 156.11,
+     "p50": 222.07,
+     "p75": 270.06,
+     "n_ref": 5,
+     "caminho": "recalculada"
+    }
+   ]
+  },
+  "MED": {
+   "setor": "Meia",
+   "intensidade": true,
+   "traco": [
+    {
+     "k": "expl",
+     "rot": "Arrancadas explosivas por 90",
+     "p25": 0.64,
+     "p50": 0.82,
+     "p75": 1.02,
+     "n_ref": 24,
+     "caminho": "direto"
+    },
+    {
+     "k": "obr_area",
+     "rot": "Corridas para a área (30 min com posse)",
+     "p25": 1.79,
+     "p50": 2.84,
+     "p75": 3.76,
+     "n_ref": 24,
+     "caminho": "percentil"
+    },
+    {
+     "k": "hi_c",
+     "rot": "Alta intensidade com a bola (m, 30 min)",
+     "p25": 303.29,
+     "p50": 380.31,
+     "p75": 444.73,
+     "n_ref": 24,
+     "caminho": "recalculada"
+    }
+   ]
+  },
+  "MEI": {
+   "setor": "Meia",
+   "intensidade": false,
+   "traco": []
+  },
+  "ED": {
+   "setor": "Extremo",
+   "intensidade": false,
+   "traco": [
+    {
+     "k": "obr_area",
+     "rot": "Corridas para a área (30 min com posse)",
+     "p25": 3.76,
+     "p50": 5.02,
+     "p75": 5.56,
+     "n_ref": 17,
+     "caminho": "percentil"
+    }
+   ]
+  },
+  "EE": {
+   "setor": "Extremo",
+   "intensidade": false,
+   "traco": [
+    {
+     "k": "obr_area",
+     "rot": "Corridas para a área (30 min com posse)",
+     "p25": 3.76,
+     "p50": 5.02,
+     "p75": 5.56,
+     "n_ref": 17,
+     "caminho": "percentil"
+    }
+   ]
+  },
+  "CA": {
+   "setor": "Atacante",
+   "intensidade": true,
+   "traco": [
+    {
+     "k": "spr_n",
+     "rot": "Sprints por 90",
+     "p25": 8.61,
+     "p50": 10.41,
+     "p75": 11.99,
+     "n_ref": 10,
+     "caminho": "direto"
+    },
+    {
+     "k": "spn_s",
+     "rot": "Sprints sem a bola (30 min)",
+     "p25": 3.69,
+     "p50": 4.71,
+     "p75": 5.7,
+     "n_ref": 10,
+     "caminho": "recalculada"
+    },
+    {
+     "k": "obr_area",
+     "rot": "Corridas para a área (30 min com posse)",
+     "p25": 9.69,
+     "p50": 10.19,
+     "p75": 11.14,
+     "n_ref": 10,
+     "caminho": "percentil"
+    },
+    {
+     "k": "obr_per",
+     "rot": "Corridas perigosas (30 min com posse)",
+     "p25": 18.92,
+     "p50": 20.02,
+     "p75": 21.56,
+     "n_ref": 10,
+     "caminho": "percentil"
+    }
+   ]
+  }
+ },
+ "conferencia_definicao": {
+  "psv": {
+   "mediana_app": 28.62,
+   "mediana_v2": 28.47,
+   "coluna_v2": "psv99",
+   "dif_pct": 0.5,
+   "caminho": "direto",
+   "coluna_recalculo": null
+  },
+  "spr_n": {
+   "mediana_app": 8.63,
+   "mediana_v2": 9.24,
+   "coluna_v2": "sprint_count_p90",
+   "dif_pct": -6.6,
+   "caminho": "direto",
+   "coluna_recalculo": null
+  },
+  "expl": {
+   "mediana_app": 1.18,
+   "mediana_v2": 1.16,
+   "coluna_v2": "expl_accel_sprint_p90",
+   "dif_pct": 1.7,
+   "caminho": "direto",
+   "coluna_recalculo": null
+  },
+  "obr_area": {
+   "mediana_app": 1.94,
+   "mediana_v2": 2.29,
+   "coluna_v2": "runs_penalty_area_p30tip",
+   "dif_pct": -15.5,
+   "caminho": "percentil",
+   "coluna_recalculo": null
+  },
+  "obr_per": {
+   "mediana_app": 5.26,
+   "mediana_v2": 6.76,
+   "coluna_v2": "runs_dangerous_p30tip",
+   "dif_pct": -22.2,
+   "caminho": "percentil",
+   "coluna_recalculo": null
+  },
+  "spn_c": {
+   "mediana_app": 4.15,
+   "mediana_v2": 99.77,
+   "coluna_v2": "sprint_distance_p30tip",
+   "dif_pct": -95.8,
+   "caminho": "recalculada",
+   "coluna_recalculo": "sprint_count_p30tip"
+  },
+  "spn_s": {
+   "mediana_app": 4.92,
+   "mediana_v2": 103.37,
+   "coluna_v2": "sprint_distance_p30otip",
+   "dif_pct": -95.2,
+   "caminho": "recalculada",
+   "coluna_recalculo": "sprint_count_p30otip"
+  },
+  "hi_c": {
+   "mediana_app": 390.51,
+   "mediana_v2": 290.94,
+   "coluna_v2": "hsr_distance_p30tip",
+   "dif_pct": 34.2,
+   "caminho": "recalculada",
+   "coluna_recalculo": "hi_distance_p30tip"
+  }
+ },
+ "validacao_sobe_cai": [
+  {
+   "pos": "ZD",
+   "antes_sobe": 50,
+   "antes_cai": 51,
+   "depois_sobe": 46,
+   "depois_cai": 46,
+   "int_sobe": 44,
+   "int_cai": 42,
+   "traco_sobe": 49,
+   "traco_cai": 50,
+   "psv_sobe": 28.61,
+   "psv_cai": 28.77,
+   "passa": false,
+   "n_coorte": 38
+  },
+  {
+   "pos": "ZE",
+   "antes_sobe": 63,
+   "antes_cai": 49,
+   "depois_sobe": 61,
+   "depois_cai": 49,
+   "int_sobe": 54,
+   "int_cai": 41,
+   "traco_sobe": 68,
+   "traco_cai": 56,
+   "psv_sobe": 28.74,
+   "psv_cai": 28.41,
+   "passa": true,
+   "n_coorte": 24
+  },
+  {
+   "pos": "LD",
+   "antes_sobe": 62,
+   "antes_cai": 50,
+   "depois_sobe": 54,
+   "depois_cai": 37,
+   "int_sobe": 52,
+   "int_cai": 32,
+   "traco_sobe": 57,
+   "traco_cai": 42,
+   "psv_sobe": 29.71,
+   "psv_cai": 29.06,
+   "passa": true,
+   "n_coorte": 37
+  },
+  {
+   "pos": "LE",
+   "antes_sobe": 46,
+   "antes_cai": 40,
+   "depois_sobe": 34,
+   "depois_cai": 26,
+   "int_sobe": 29,
+   "int_cai": 27,
+   "traco_sobe": 38,
+   "traco_cai": 26,
+   "psv_sobe": 29.19,
+   "psv_cai": 29.07,
+   "passa": true,
+   "n_coorte": 29
+  },
+  {
+   "pos": "VOL",
+   "antes_sobe": 59,
+   "antes_cai": 38,
+   "depois_sobe": 62,
+   "depois_cai": 32,
+   "int_sobe": 60,
+   "int_cai": 26,
+   "traco_sobe": 64,
+   "traco_cai": 38,
+   "psv_sobe": 27.94,
+   "psv_cai": 27.37,
+   "passa": true,
+   "n_coorte": 26
+  },
+  {
+   "pos": "MED",
+   "antes_sobe": 65,
+   "antes_cai": 50,
+   "depois_sobe": 66,
+   "depois_cai": 47,
+   "int_sobe": 72,
+   "int_cai": 46,
+   "traco_sobe": 60,
+   "traco_cai": 47,
+   "psv_sobe": 27.8,
+   "psv_cai": 27.7,
+   "passa": true,
+   "n_coorte": 39
+  },
+  {
+   "pos": "MEI",
+   "antes_sobe": 48,
+   "antes_cai": 58,
+   "depois_sobe": null,
+   "depois_cai": null,
+   "int_sobe": null,
+   "int_cai": null,
+   "traco_sobe": null,
+   "traco_cai": null,
+   "psv_sobe": 27.89,
+   "psv_cai": 27.8,
+   "passa": false,
+   "n_coorte": 17
+  },
+  {
+   "pos": "ED",
+   "antes_sobe": 53,
+   "antes_cai": 44,
+   "depois_sobe": 77,
+   "depois_cai": 73,
+   "int_sobe": null,
+   "int_cai": null,
+   "traco_sobe": 77,
+   "traco_cai": 73,
+   "psv_sobe": 29.29,
+   "psv_cai": 29.1,
+   "passa": true,
+   "n_coorte": 23
+  },
+  {
+   "pos": "EE",
+   "antes_sobe": 60,
+   "antes_cai": 55,
+   "depois_sobe": 71,
+   "depois_cai": 48,
+   "int_sobe": null,
+   "int_cai": null,
+   "traco_sobe": 71,
+   "traco_cai": 48,
+   "psv_sobe": 29.99,
+   "psv_cai": 29.5,
+   "passa": true,
+   "n_coorte": 22
+  },
+  {
+   "pos": "CA",
+   "antes_sobe": 52,
+   "antes_cai": 41,
+   "depois_sobe": 51,
+   "depois_cai": 31,
+   "int_sobe": 48,
+   "int_cai": 32,
+   "traco_sobe": 55,
+   "traco_cai": 30,
+   "psv_sobe": 29.03,
+   "psv_cai": 28.59,
+   "passa": true,
+   "n_coorte": 28
+  }
+ ],
+ "validacao_referencia": [
+  {
+   "pos": "ZD",
+   "ref": 49,
+   "n_ref": 17,
+   "demais": 40,
+   "n_demais": 26,
+   "passa": true,
+   "sem_nota": false
+  },
+  {
+   "pos": "ZE",
+   "ref": 55,
+   "n_ref": 13,
+   "demais": 47,
+   "n_demais": 32,
+   "passa": true,
+   "sem_nota": false
+  },
+  {
+   "pos": "LD",
+   "ref": 48,
+   "n_ref": 7,
+   "demais": 38,
+   "n_demais": 23,
+   "passa": true,
+   "sem_nota": false
+  },
+  {
+   "pos": "LE",
+   "ref": 41,
+   "n_ref": 12,
+   "demais": 37,
+   "n_demais": 30,
+   "passa": true,
+   "sem_nota": false
+  },
+  {
+   "pos": "VOL",
+   "ref": 53,
+   "n_ref": 5,
+   "demais": 41,
+   "n_demais": 33,
+   "passa": true,
+   "sem_nota": false
+  },
+  {
+   "pos": "MED",
+   "ref": 62,
+   "n_ref": 18,
+   "demais": 51,
+   "n_demais": 28,
+   "passa": true,
+   "sem_nota": false
+  },
+  {
+   "pos": "MEI",
+   "ref": null,
+   "n_ref": 0,
+   "demais": null,
+   "n_demais": 0,
+   "passa": false,
+   "sem_nota": true
+  },
+  {
+   "pos": "ED",
+   "ref": 46,
+   "n_ref": 10,
+   "demais": 50,
+   "n_demais": 16,
+   "passa": false,
+   "sem_nota": false
+  },
+  {
+   "pos": "EE",
+   "ref": 71,
+   "n_ref": 7,
+   "demais": 47,
+   "n_demais": 13,
+   "passa": true,
+   "sem_nota": false
+  },
+  {
+   "pos": "CA",
+   "ref": 46,
+   "n_ref": 10,
+   "demais": 25,
+   "n_demais": 18,
+   "passa": true,
+   "sem_nota": false
+  }
+ ],
+ "coorte": "Série B, >= 5 jogos rastreados, sem físico de outra temporada",
+ "onze": {
+  "lento_ref": 27.4,
+  "de": "B1.md conclusão 2: no quartil que mais pontuou o mais lento do onze tinha 27,4 km/h"
+ },
+ "conclusoes": [
+  "Piso de velocidade: nenhum titular de linha abaixo de ~27 km/h de PSV-99 — é o achado mais forte.",
+  "Intensidade acima da mediana: quem sobe fica no percentil 60–68, quem cai no 33–41; vale 4–6 pontos a dinheiro igual.",
+  "Traço da posição: o titular dos times que rendem se diferencia em arrancadas e corridas para a área.",
+  "Distância, acelerações, giro e aguentar o returno não rendem ponto."
+ ],
+ "amplitude": {
+  "boa": 2.7,
+  "cai": 4.0,
+  "de": "B1.md, conclusão 2"
+ },
+ "intensidade_faixas": {
+  "Atacante": {
+   "spr_n": {
+    "p25": 8.61,
+    "p50": 10.41,
+    "p75": 11.99,
+    "demais": 6.96
+   },
+   "hi_n": {
+    "p25": 56.55,
+    "p50": 62.12,
+    "p75": 68.05,
+    "demais": 49.98
+   }
+  },
+  "Extremo": {
+   "spr_n": {
+    "p25": 9.36,
+    "p50": 10.33,
+    "p75": 12.55,
+    "demais": 12.06
+   },
+   "hi_n": {
+    "p25": 61.51,
+    "p50": 65.76,
+    "p75": 70.88,
+    "demais": 69.97
+   }
+  },
+  "Lateral": {
+   "spr_n": {
+    "p25": 9.31,
+    "p50": 10.41,
+    "p75": 11.19,
+    "demais": 9.92
+   },
+   "hi_n": {
+    "p25": 56.44,
+    "p50": 60.27,
+    "p75": 66.6,
+    "demais": 58.84
+   }
+  },
+  "Meia": {
+   "spr_n": {
+    "p25": 6.09,
+    "p50": 7.0,
+    "p75": 8.8,
+    "demais": 7.08
+   },
+   "hi_n": {
+    "p25": 49.44,
+    "p50": 52.54,
+    "p75": 62.06,
+    "demais": 55.75
+   }
+  },
+  "Volante": {
+   "spr_n": {
+    "p25": 5.21,
+    "p50": 5.68,
+    "p75": 7.63,
+    "demais": 5.54
+   },
+   "hi_n": {
+    "p25": 41.71,
+    "p50": 48.56,
+    "p75": 51.46,
+    "demais": 46.22
+   }
+  },
+  "Zaga": {
+   "spr_n": {
+    "p25": 4.27,
+    "p50": 5.3,
+    "p75": 6.55,
+    "demais": 4.69
+   },
+   "hi_n": {
+    "p25": 30.61,
+    "p50": 36.03,
+    "p75": 39.9,
+    "demais": 33.38
+   }
+  }
+ }
+}

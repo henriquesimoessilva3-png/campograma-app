@@ -1,0 +1,112 @@
+/* 23/10/2026 — ficha: comparar com jogador (static/comparar.js) — 2ª versão: borboleta, compacta, cabe na tela */
+.fi-cmp-box{position:relative;display:inline-flex;align-items:center;gap:4px}
+#fiCmpBt.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.fi-cmp-x.oculta{display:none}
+.fi-cmp-busca{position:absolute;top:100%;left:0;z-index:40;margin-top:4px;width:380px;background:var(--fundo2);border:1px solid var(--borda2);border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.fi-cmp-busca.oculta{display:none}
+.fi-cmp-busca input{width:100%;box-sizing:border-box;background:var(--input-bg);border:1px solid var(--input-borda);color:var(--tinta);border-radius:6px;padding:6px 8px;font:13px var(--fonte)}
+.fi-cmp-res{display:flex;flex-direction:column;gap:2px;margin-top:6px;max-height:320px;overflow:auto}
+.fi-cmp-op{text-align:left;background:transparent;border:0;border-radius:6px;padding:5px 7px;color:var(--tinta);font:12.5px var(--fonte);cursor:pointer}
+.fi-cmp-op:hover{background:var(--fundo3)}
+.fi-cmp-op span{color:var(--tinta3);font-size:11.5px}
+.fi-cmp-dica{font-size:12px;color:var(--tinta3);padding:4px 6px}
+/* no modo comparação o cabeçalho da ficha (contrato, altura…) sai: a faixa do topo traz os dois */
+#ficha.modo-cmp #fiCabeca{display:none}
+#fiCorpo.cmp-on .cmp-oculta{display:none!important}
+.cmp-tag{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:15px;padding:0 3px;border-radius:4px;font:800 9.5px var(--fonte);font-style:normal;margin-right:5px;vertical-align:middle;letter-spacing:.2px}
+.cmp-tag.a{background:#2b5f8f;color:#fff}
+.cmp-tag.b{background:#8a5a14;color:#fff}
+.cmp-c{font-size:9.5px;font-weight:800;padding:0 3px;border-radius:3px;color:#fff}
+.cmp-c.a{background:#2b5f8f} .cmp-c.b{background:#8a5a14}
+.cmp-cont-b{margin-left:6px}
+/* a linha do outro jogador: mesma barra e mesmo traço da régua, nome miúdo no lugar do indicador */
+.fi-linha.cmp-b{margin-top:-1px;opacity:.97}
+.fi-linha.cmp-b .rot{font-size:10.5px;color:var(--tinta3);padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-linha.cmp-b .rot .cmp-nm{font-weight:500}
+.fi-linha.cmp-a{border-top:1px solid var(--borda)}
+.fi-linha.cmp-b.sem .val{color:var(--tinta3)}
+.fi-linha.cmp-leva .val{font-weight:900!important;position:relative}
+.fi-linha.cmp-leva .val::before{content:"▸";color:var(--tinta);margin-right:2px;font-size:10px}
+.cmp-res-b{margin-top:4px;opacity:.95}
+.cmp-faixa{display:grid;grid-template-columns:1fr auto 1fr auto;gap:12px;align-items:center;margin:0 0 8px;padding:6px 10px;border:1px solid var(--borda);border-radius:var(--r);background:var(--fundo2)}
+.cmp-lado{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.cmp-lado.b{justify-content:flex-end}
+.cmp-n{font-size:15px}
+.cmp-s{font-size:12px;color:var(--tinta3)}
+.cc{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--tinta)}
+.cc small{font-weight:500;color:var(--tinta3);font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+.cc.livre{color:var(--txt-verde)}
+.cc.min-v{color:var(--txt-verde)} .cc.min-a{color:#e8a33d} .cc.min-r{color:var(--txt-vermelho)}
+.cmp-pl{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:8px;text-align:center}
+.cmp-pl span{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--tinta3);line-height:1.15}
+.cmp-pl b{font-size:22px;font-weight:800;color:var(--tinta3);font-variant-numeric:tabular-nums}
+.cmp-pl b.lider{color:var(--tinta)}
+.cmp-todos{white-space:nowrap}
+.cmp-sep{display:flex;align-items:center;gap:6px;margin:6px 0 2px;font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--tinta3)}
+.cmp-sep::before,.cmp-sep::after{content:"";flex:1;border-top:1px dashed var(--borda2)}
+.fi-linha.cmp-sec{opacity:.78}
+.fi-linha.cmp-sec.cmp-leva{opacity:.9}
+.cmp-pls{display:flex;flex-direction:column;gap:2px}
+.cmp-pl2 b{font-size:15px}
+/* 4ª versão: o outro jogador como coluna da linha (antes do SOBE) */
+#fiCorpo.cmp-on .fi-linha.sf.sf6{grid-template-columns:minmax(80px,150px) 42px 38px 42px 38px 30px 30px 32px!important}
+#fiCorpo.cmp-on .sf-tec-grid .fi-linha.sf.sf6{grid-template-columns:minmax(70px,140px) 40px 32px 40px 32px 28px 28px 30px!important}
+#fiCorpo.cmp-on .fi-linha .val{border-radius:4px;padding:0 2px;text-align:right}
+#fiCorpo.cmp-on .fi-linha .val.cmp-leva{background:rgba(255,255,255,.16);font-weight:900;box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
+#fiCorpo.cmp-on .fi-linha .val.cmp-vb{font-weight:700}
+.cmp-vb.st-acima{color:var(--txt-verde,#4ade80)} .cmp-vb.st-perto{color:#eab308} .cmp-vb.st-abaixo{color:#f87171} .cmp-vb.st-lider{color:#60a5fa} .cmp-vb.st-neutro{color:var(--tinta2)}
+.cmp-bb.st-acima i{background:var(--fi-verde,#22c55e)!important} .cmp-bb.st-perto i{background:#eab308!important}
+.cmp-bb.st-abaixo i{background:var(--fi-vermelho,#ef4444)!important} .cmp-bb.st-lider i{background:var(--fi-azul,#3b82f6)!important} .cmp-bb.st-neutro i{background:#64748b!important}
+.cmp-vb-cab{text-align:right}
+#fiCorpo.cmp-on .fi-linha.cab .cmp-tag{margin:0}
+/* quadro do topo por tipo */
+.cmp-q{border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+.cmp-q th{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--tinta3);font-weight:700;padding:0 7px 2px;text-align:center}
+.cmp-q th:first-child{text-align:left}
+.cmp-q td{padding:1px 7px;text-align:center;color:var(--tinta2);border-top:1px solid var(--borda)}
+.cmp-q td:first-child{text-align:left;text-transform:capitalize;color:var(--tinta3)}
+.cmp-q td.ld{color:var(--tinta);font-weight:800}
+.cmp-q td.dl{color:var(--tinta2)}
+.cmp-q tr.tot td{font-weight:800;font-size:12.5px;color:var(--tinta);border-top:1px solid var(--borda2)}
+.cmp-q tr.tot td:first-child{text-transform:uppercase;font-size:10px}
+.cmp-q-leg{font-size:9.5px;color:var(--tinta3);margin-top:2px;max-width:330px;line-height:1.25}
+/* coluna do físico mais larga na comparação (os nomes não cortam) */
+#fiCorpo.cmp-on .sf-layout{grid-template-columns:minmax(430px,1.25fr) minmax(0,4fr)}
+#fiCorpo.cmp-on .sf-col-fis .fi-linha.sf.sf6{grid-template-columns:minmax(120px,1fr) 42px 38px 42px 38px 30px 30px 32px!important}
+/* 5ª versão: sem faixa no topo — o outro jogador no título da ficha, o resumo embaixo da coluna do técnico */
+.fi-cmp-b{display:flex;align-items:center;gap:8px;margin-left:14px}
+.fi-cmp-vs{font-size:22px;font-weight:800;color:var(--tinta3);margin-right:4px}
+.fi-cmp-b .fi-perfil{margin:0}
+#fiNome .cmp-tag{align-self:center}
+.cmp-baixo{margin-top:12px}
+.cmp-qbox{border:1px solid var(--borda);border-radius:var(--r);background:var(--fundo2);padding:8px 10px;display:inline-block;min-width:520px}
+.cmp-q-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;font-size:12px}
+.cmp-q{width:100%}
+.cmp-q tr.dd td:first-child{text-transform:none}
+.cmp-q tr.dd td{color:var(--tinta);font-weight:600}
+.cmp-q tr.fis td{border-top:1px solid var(--borda2)}
+.cmp-q .lv{color:var(--txt-verde);font-weight:800}
+.cmp-q .min-v{color:var(--txt-verde)} .cmp-q .min-a{color:#e8a33d} .cmp-q .min-r{color:var(--txt-vermelho)}
+.cmp-q-leg{max-width:none}
+/* 6ª versão: as tabelas do resumo na mesma linha do resumo da seta */
+.cmp-res-linha{display:flex;align-items:flex-start;gap:18px;justify-content:space-between}
+.cmp-res-esq{flex:1 1 auto;min-width:0}
+.cmp-qs{display:flex;align-items:flex-start;gap:14px;flex:0 0 auto}
+.cmp-qs .cmp-q{width:auto}
+.cmp-qs .cmp-todos{align-self:flex-start}
+.cmp-q-d td{font-weight:600}
+/* 7ª versão: a faixa do meio (resumo da seta + tabelas) mais solta e separada do detalhamento, que desce */
+.cmp-res-linha{margin:0 0 22px;padding:10px 12px;border:1px solid var(--borda);border-radius:var(--r);background:var(--fundo2);gap:28px}
+.cmp-res-esq .fi-res + .fi-res{margin-top:10px}
+.cmp-qs{gap:24px}
+.cmp-qs .cmp-q td{padding:3px 9px}
+.cmp-qs .cmp-q th{padding:0 9px 4px}
+.cmp-qs .cmp-q tr.tot td{padding-top:5px}
+#fiCorpo.cmp-on .sf-tec-linha{margin-top:4px}
+/* 23/10 (Meritão: barra vermelha com número verde): a cor do número do outro jogador vinha da linha do jogador da ficha
+   (.fi-linha.acima .val) — agora é sempre a dele contra a régua */
+#fiCorpo.cmp-on .fi-linha .val.cmp-vb.st-acima{color:var(--txt-verde,#4ade80)!important}
+#fiCorpo.cmp-on .fi-linha .val.cmp-vb.st-perto{color:#eab308!important}
+#fiCorpo.cmp-on .fi-linha .val.cmp-vb.st-abaixo{color:#f87171!important}
+#fiCorpo.cmp-on .fi-linha .val.cmp-vb.st-lider{color:#60a5fa!important}
+#fiCorpo.cmp-on .fi-linha .val.cmp-vb.st-neutro,#fiCorpo.cmp-on .fi-linha .val.cmp-vb:not([class*="st-"]){color:var(--tinta2)!important}

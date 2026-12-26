@@ -1,0 +1,194 @@
+/* Visão nova (18/10/2026) — barra de 4 abas em funil + linha de capítulos; só aparece com body.visao-nova. */
+body.visao-nova nav.abas > .aba { display: none !important; }
+.vn-aba { display: none; }
+body.visao-nova .vn-aba {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; margin-bottom: -1px;
+  background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: .13s;
+  font: 700 12.5px var(--fonte); color: var(--tinta3);
+}
+body.visao-nova .vn-aba b { font-size: 10px; color: var(--coral); font-weight: 800; }
+body.visao-nova .vn-aba small { font-weight: 500; font-size: 10.5px; color: var(--tinta3); }
+body.visao-nova .vn-aba:hover { color: var(--tinta); }
+body.visao-nova .vn-aba.on { color: var(--tinta); border-bottom-color: var(--coral); }
+body.visao-nova .vn-aba.on small { color: var(--tinta2); }
+.vn-troca { margin-left: 10px; font: 600 11px var(--fonte); color: var(--coral); background: none; border: 1px solid var(--coral); border-radius: 999px; padding: 2px 9px; cursor: pointer; white-space: nowrap; }
+.vn-troca:hover { background: var(--coral); color: #fff; }
+nav.vn-sub { display: none; }
+body.visao-nova nav.vn-sub {
+  flex: none; display: flex; align-items: center; gap: 6px; padding: 5px 16px; min-height: 32px; box-sizing: border-box;
+  background: var(--fundo); border-bottom: 1px solid var(--borda); font-size: 12px;
+}
+.vn-sub-item { background: var(--fundo3); border: 1px solid var(--borda2); color: var(--tinta2); font: 600 12px var(--fonte); padding: 4px 11px; border-radius: 999px; cursor: pointer; }
+.vn-sub-item:hover { color: var(--tinta); }
+.vn-sub-item.on { background: var(--coral); border-color: var(--coral); color: #fff; }
+.vn-sub-um { font: 600 12px var(--fonte); color: var(--tinta); padding: 4px 2px; }
+.vn-alt { display: inline-flex; border: 1px solid var(--borda2); border-radius: 999px; overflow: hidden; margin-left: 6px; }
+.vn-alt button { background: none; border: 0; padding: 3px 10px; font: 600 11.5px var(--fonte); color: var(--tinta3); cursor: pointer; }
+.vn-alt button.on { background: var(--fundo3); color: var(--tinta); }
+.vn-dica, .vn-fora { color: var(--tinta3); font-size: 11.5px; margin-left: 8px; }
+.vn-fora b { color: var(--tinta2); }
+.vn-aux { margin-left: auto; color: var(--tinta3); font: 500 11.5px var(--fonte); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; background: none; border: 0; }
+.vn-aux:hover { color: var(--coral); }
+
+/* Estudo › Físico: página composta (as classes .vnf-* valem também nos quadros de Estudo › Técnico, #vntQuadros — 18/10) */
+#pgVnFisico .vnf { padding-top: 16px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-tit { font-size: 22px; letter-spacing: -.015em; margin: 0 0 8px; line-height: 1.25; }
+:is(#pgVnFisico, #vntQuadros) .vnf-intro { font-size: 14px; line-height: 1.6; max-width: 100ch; margin: 0 0 12px; color: var(--tinta); }
+:is(#pgVnFisico, #vntQuadros) .vnf-regra { border: 1px solid var(--borda); border-radius: 10px; background: var(--fundo2); padding: 12px 16px; margin: 0 0 16px; max-width: 110ch; font-size: 13px; line-height: 1.55; }
+:is(#pgVnFisico, #vntQuadros) .vnf-regra > div { display: flex; gap: 8px; align-items: baseline; margin: 4px 0; }
+:is(#pgVnFisico, #vntQuadros) .vnf-regra .tipo-abc { flex: none; min-width: 22px; height: 18px; font-size: 11px; cursor: default; }
+:is(#pgVnFisico, #vntQuadros) .vnf-regra b { color: var(--tinta); margin-right: 2px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-regra p { margin: 10px 0 0; color: var(--tinta2); font-size: 12.5px; }
+#pgVnFisico #fsPainelEstudo { max-height: none; margin: 0 0 22px; }
+#pgVnFisico .vnf-mais { margin: 26px 0 40px; border-top: 1px solid var(--borda); padding-top: 14px; }
+#pgVnFisico .vnf-mais > summary { cursor: pointer; font: 650 14px var(--fonte); color: var(--tinta); padding: 4px 0; }
+#pgVnFisico .vnf-mais > summary:hover { color: var(--coral); }
+#pgVnFisico .esv-doc .esv-jog { cursor: pointer; text-decoration: underline dotted var(--tinta3); text-underline-offset: 3px; }
+#pgVnFisico .esv-doc .esv-jog:hover { color: var(--coral); }
+/* matriz das letras por posição (Estudo › Físico) */
+:is(#pgVnFisico, #vntQuadros) .vnf-mat { margin: 0 0 22px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-mat h3 { font-size: 16px; margin: 0 0 8px; }
+#pgVnFisico .vnf-chips { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 10px; }
+#pgVnFisico .vnf-chips button { background: var(--fundo3); border: 1px solid var(--borda2); color: var(--tinta2); font: 600 12px var(--fonte); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+#pgVnFisico .vnf-chips button.on { background: var(--coral); border-color: var(--coral); color: #fff; }
+:is(#pgVnFisico, #vntQuadros) .vnf-tab { border-collapse: collapse; width: 100%; max-width: 1200px; font-size: 12.5px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-tab th { text-align: left; font-weight: 650; color: var(--tinta); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--borda2); vertical-align: top; white-space: nowrap; }
+:is(#pgVnFisico, #vntQuadros) .vnf-tab thead th { color: var(--tinta2); font-size: 11px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-tab thead th .tipo-abc { min-width: 22px; height: 18px; font-size: 11px; cursor: default; }
+:is(#pgVnFisico, #vntQuadros) .vnf-tab tbody th small { display: block; font-weight: 500; font-size: 10.5px; color: var(--tinta3); }
+:is(#pgVnFisico, #vntQuadros) .vnf-tab td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--linha1); vertical-align: top; width: 22%; }
+:is(#pgVnFisico, #vntQuadros) .vnf-sig { display: block; color: var(--tinta2); line-height: 1.4; }
+:is(#pgVnFisico, #vntQuadros) .vnf-n { display: block; margin-top: 3px; font-variant-numeric: tabular-nums; }
+:is(#pgVnFisico, #vntQuadros) .vnf-n b { font-size: 16px; color: var(--tinta); }
+:is(#pgVnFisico, #vntQuadros) .vnf-n em { font-style: normal; font-weight: 700; font-size: 13px; color: var(--tinta2); margin-left: 4px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-vaz { color: var(--tinta3); font-size: 11.5px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-tot th, :is(#pgVnFisico, #vntQuadros) .vnf-tot td { border-top: 2px solid var(--borda2); background: var(--fundo2); }
+:is(#pgVnFisico, #vntQuadros) .vnf-nota { margin: 8px 0 0; font-size: 11.5px; color: var(--tinta3); max-width: 120ch; line-height: 1.5; }
+/* regra + grupos de indicadores lado a lado */
+:is(#pgVnFisico, #vntQuadros) .vnf-duas { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 14px; align-items: start; margin: 0 0 16px; }
+@media (max-width: 1100px) { :is(#pgVnFisico, #vntQuadros) .vnf-duas { grid-template-columns: 1fr; } }
+:is(#pgVnFisico, #vntQuadros) .vnf-duas .vnf-regra { margin: 0; max-width: none; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos { border: 1px solid var(--borda); border-radius: 10px; background: var(--fundo2); padding: 12px 16px; font-size: 12.5px; line-height: 1.5; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos h4 { margin: 0 0 8px; font-size: 13.5px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos h4 b { font-size: 16px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos table { border-collapse: collapse; width: 100%; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos th, :is(#pgVnFisico, #vntQuadros) .vnf-eixos td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--linha1); }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos thead th { font-size: 10.5px; color: var(--tinta3); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--borda2); }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos tbody th { font-weight: 700; color: var(--tinta); white-space: nowrap; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos tbody th small { display: block; font-weight: 500; color: var(--tinta3); font-size: 11px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos tbody th small b { font-size: 14px; color: var(--tinta); }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos ul { margin: 0; padding-left: 16px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos td { color: var(--tinta2); }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos td b { color: var(--tinta); }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos p { margin: 8px 0 0; font-size: 11.5px; color: var(--tinta3); }
+:is(#pgVnFisico, #vntQuadros) .vnf-duas > * { min-width: 0; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos table { table-layout: fixed; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos col.c1 { width: 24%; } :is(#pgVnFisico, #vntQuadros) .vnf-eixos col.c2 { width: 36%; } :is(#pgVnFisico, #vntQuadros) .vnf-eixos col.c3 { width: 40%; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos th, :is(#pgVnFisico, #vntQuadros) .vnf-eixos td { overflow-wrap: anywhere; white-space: normal; }
+/* o cabeçalho fixo (thead th é sticky no app) cola na borda da área que rola, não 18px abaixo dela */
+#pgVnFisico thead th { top: -18px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-eixos thead th { position: static; }
+:is(#pgVnFisico, #vntQuadros) .vnf-outros { margin-top: 10px; border-top: 1px solid var(--borda); padding-top: 8px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-outros > summary { cursor: pointer; font: 600 12.5px var(--fonte); color: var(--tinta); }
+:is(#pgVnFisico, #vntQuadros) .vnf-outros > summary b { font-size: 14px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-outros p { margin: 8px 0; font-size: 11.5px; color: var(--tinta3); line-height: 1.5; }
+:is(#pgVnFisico, #vntQuadros) .vnf-outros table { table-layout: auto; font-size: 11.5px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-outros th, :is(#pgVnFisico, #vntQuadros) .vnf-outros td { padding: 4px 10px 4px 0; }
+:is(#pgVnFisico, #vntQuadros) .vnf-outros thead th { position: static; }
+:is(#pgVnFisico, #vntQuadros) .vnf-outros td.n { text-align: right; font-weight: 700; color: var(--tinta); font-variant-numeric: tabular-nums; }
+:is(#pgVnFisico, #vntQuadros) .vnf-escopo { border-left: 3px solid var(--coral); background: var(--fundo2); border-radius: 0 8px 8px 0; padding: 9px 14px; margin: 0 0 14px; font-size: 12.5px; line-height: 1.55; color: var(--tinta2); max-width: 120ch; }
+:is(#pgVnFisico, #vntQuadros) .vnf-escopo > b { color: var(--tinta); margin-right: 4px; }
+:is(#pgVnFisico, #vntQuadros) .vnf-escopo span { display: block; }
+:is(#pgVnFisico, #vntQuadros) .vnf-escopo span b { color: var(--tinta); }
+
+/* Estudo › Técnico (visão nova, 18/10): os dois quadros da seta técnica, antes da página "Característica por posição" */
+#vntQuadros { padding: 16px 0 6px; }
+#vntQuadros .vnf-regra .vnt-seta { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 18px; border-radius: 4px; font: 700 12px/1 var(--fonte); color: #fff; }
+#vntQuadros .vnt-seta.v { background: var(--verde); } #vntQuadros .vnt-seta.a { background: var(--ambar); color: #1b1400; } #vntQuadros .vnt-seta.r { background: var(--coral); } #vntQuadros .vnt-seta.n { background: var(--fundo3); color: var(--tinta2); border: 1px solid var(--borda2); }
+#vntQuadros .vnt-prova { margin: 10px 0 0; border-top: 1px solid var(--borda); padding-top: 8px; font-size: 12px; color: var(--tinta2); }
+#vntQuadros .vnt-prova table { border-collapse: collapse; margin: 6px 0 4px; font-size: 12px; }
+#vntQuadros .vnt-prova th, #vntQuadros .vnt-prova td { text-align: left; padding: 3px 14px 3px 0; border-bottom: 1px solid var(--linha1); vertical-align: top; }
+#vntQuadros .vnt-prova thead th { position: static; font-size: 10.5px; color: var(--tinta3); text-transform: uppercase; letter-spacing: .05em; }
+#vntQuadros .vnt-prova td.n { text-align: center; font-weight: 700; color: var(--tinta); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+#vntQuadros .vnt-tab td { width: auto; }
+#vntQuadros .vnt-tab thead th { position: static; }
+#vntQuadros .vnt-tab td.vnt-g { min-width: 150px; }
+#vntQuadros .vnt-tab ul { margin: 4px 0 0; padding-left: 14px; color: var(--tinta2); font-size: 11.5px; line-height: 1.45; }
+#vntQuadros .vnt-tab ul i { font-style: normal; font-weight: 700; color: var(--tinta); margin-left: 3px; font-variant-numeric: tabular-nums; }
+#vntQuadros .vnt-tab ul em.clube { font-style: normal; font-size: 9.5px; text-transform: uppercase; letter-spacing: .3px; color: #4a90d9; border: 1px solid #4a90d966; border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+#vntQuadros .vnt-tab td.vnt-fora { min-width: 210px; font-size: 11.5px; color: var(--tinta2); }
+#vntQuadros .vnt-tab td.vnt-fora b { color: var(--tinta); font-size: 14px; }
+#vntQuadros .vnt-tab td.vnt-fora details { margin-top: 4px; }
+#vntQuadros .vnt-tab td.vnt-fora summary { cursor: pointer; font-weight: 600; color: var(--tinta2); font-size: 11.5px; }
+#vntQuadros .vnt-tab td.vnt-fora summary:hover { color: var(--coral); }
+#vntQuadros .vnt-tab td.vnt-fora dl { margin: 4px 0 0; }
+#vntQuadros .vnt-tab td.vnt-fora dt { font-weight: 700; color: var(--tinta); margin-top: 4px; font-size: 11px; }
+#vntQuadros .vnt-tab td.vnt-fora dd { margin: 0; color: var(--tinta3); line-height: 1.4; }
+#vntQuadros .vnt-tab tbody th .vnt-dist { display: block; margin-top: 4px; font-weight: 600; font-size: 11px; color: var(--tinta2); }
+#vntQuadros .vnt-tab tbody th .vnt-dist b { font-size: 12.5px; }
+#vntQuadros .vnt-tab tbody th .vnt-dist b.v { color: var(--verde); } #vntQuadros .vnt-tab tbody th .vnt-dist b.a { color: var(--ambar); } #vntQuadros .vnt-tab tbody th .vnt-dist b.r { color: var(--coral-cl); }
+#vntQuadros .vnt-tab tbody th { white-space: normal; max-width: 150px; }
+#vntQuadros .vnt-grupos { margin: 0 0 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 1200px; }
+#vntQuadros .vnt-grupos > div { border: 1px solid var(--borda); border-radius: 8px; background: var(--fundo2); padding: 8px 12px; font-size: 11.5px; color: var(--tinta2); line-height: 1.45; }
+#vntQuadros .vnt-grupos b { display: block; color: var(--tinta); font-size: 12.5px; margin-bottom: 2px; }
+#vntQuadros .vnt-grupos b i { font-style: normal; color: var(--tinta3); font-weight: 500; font-size: 11px; margin-left: 4px; }
+@media (max-width: 1100px) { #vntQuadros .vnt-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 19/10 — tabela de letras em quem sobe/meio/cai, aberta antes do Perfil físico por posição */
+#pgVnFisico .vnf-quantos { margin: 18px 0 26px; }
+#pgVnFisico .vnf-quantos > h2:first-child { margin-top: 0; }
+#pgVnFisico .vnf-explica { max-width: 1100px; margin: 4px 0 18px; padding: 12px 16px; border-left: 3px solid var(--coral); background: rgba(255,255,255,.03); border-radius: 6px; }
+#pgVnFisico .vnf-explica p { margin: 0 0 8px; line-height: 1.55; }
+#pgVnFisico .vnf-explica p:last-child { margin-bottom: 0; }
+
+/* 23/12/2026 — matriz das letras cabe na largura (sem rolar para o lado) e numa tela: o td herdava white-space:nowrap da tabela geral */
+#pgVnFisico .vnf-mat2 .vnf-topo { display: flex; gap: 6px 16px; align-items: center; flex-wrap: wrap; margin: 0 0 6px; }
+#pgVnFisico .vnf-mat2 .vnf-topo h3, #pgVnFisico .vnf-mat2 .vnf-chips { margin: 0; }
+#pgVnFisico .vnf-mat2 .vnf-chips button { padding: 3px 10px; font-size: 11.5px; }
+#pgVnFisico .vnf-mat2 .vnf-tab { max-width: none; table-layout: fixed; font-size: 11.5px; }
+#pgVnFisico .vnf-mat2 .vnf-tab th:first-child { width: 150px; }
+#pgVnFisico .vnf-mat2 .vnf-tab th { padding: 3px 8px 3px 0; }
+#pgVnFisico .vnf-mat2 .vnf-tab thead th small { font-weight: 500; font-size: 10.5px; color: var(--tinta3); white-space: normal; }
+#pgVnFisico .vnf-mat2 .vnf-tab td { white-space: normal; width: auto; padding: 3px 10px 3px 0; }
+#pgVnFisico .vnf-mat2 .vnf-n { margin: 0; font-size: 11.5px; color: var(--tinta2); }
+#pgVnFisico .vnf-mat2 .vnf-n b { font-size: 14px; }
+#pgVnFisico .vnf-mat2 .vnf-n em { font-size: 12.5px; margin-left: 0; color: var(--tinta); }
+#pgVnFisico .vnf-mat2 .vnf-sig { line-height: 1.25; font-size: 11px; color: var(--tinta3); }
+#pgVnFisico .vnf-mat2 .vnf-nota { margin-top: 4px; font-size: 11px; max-width: none; line-height: 1.35; }
+#pgVnFisico .vnf-mat2 td.vnf-clic { cursor: pointer; }
+#pgVnFisico .vnf-mat2 td.vnf-clic:hover { background: var(--veu0); }
+#pgVnFisico .vnf-mat2 td.vnf-sel { background: var(--fundo3); box-shadow: inset 3px 0 0 var(--coral); }
+#pgVnFisico .vnf-lista { margin: 8px 0 4px; padding: 8px 10px; border: 1px solid var(--borda2); border-radius: 8px; background: var(--fundo2); }
+#pgVnFisico .vnf-lista-t { font-size: 12.5px; color: var(--tinta2); margin: 0 0 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#pgVnFisico .vnf-lista-t b { color: var(--tinta); }
+#pgVnFisico .vnf-lista-x { margin-left: auto; background: none; border: 1px solid var(--borda2); color: var(--tinta2); border-radius: 6px; cursor: pointer; font-size: 14px; line-height: 1; padding: 2px 8px; }
+#pgVnFisico .vnf-lista-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 14px; max-height: 300px; overflow-y: auto; }
+#pgVnFisico .vnf-lista-g span { min-width: 0; font-size: 12px; line-height: 1.25; }
+#pgVnFisico .vnf-lista-g a { color: var(--tinta); font-weight: 650; cursor: pointer; text-decoration: underline dotted var(--tinta3); text-underline-offset: 3px; }
+#pgVnFisico .vnf-lista-g a:hover { color: var(--coral); }
+#pgVnFisico .vnf-lista-g small { display: block; color: var(--tinta3); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 23/12 (2): a lista abre abaixo da posição clicada */
+#pgVnFisico .vnf-mat2 tr.vnf-clic { cursor: pointer; }
+#pgVnFisico .vnf-mat2 tr.vnf-clic:hover > * { background: var(--veu0); }
+#pgVnFisico .vnf-mat2 tr.vnf-aberta > * { background: var(--fundo3); border-bottom-color: transparent; }
+#pgVnFisico .vnf-mat2 .vnf-seta { font-style: normal; color: var(--coral); margin-right: 5px; font-size: 11px; }
+#pgVnFisico .vnf-mat2 tr.vnf-sub > * { background: var(--fundo2); border-bottom: 2px solid var(--borda2); padding-top: 6px; padding-bottom: 8px; }
+#pgVnFisico .vnf-mat2 tr.vnf-sub th small { white-space: normal; line-height: 1.35; }
+#pgVnFisico .vnf-mat2 tr.vnf-sub th i { font-style: normal; opacity: .8; }
+#pgVnFisico .vnf-mat2 tr.vnf-sub td > span { display: block; margin: 0 0 5px; line-height: 1.25; min-width: 0; }
+#pgVnFisico .vnf-mat2 tr.vnf-sub a { color: var(--tinta); font-weight: 650; font-size: 12px; cursor: pointer; text-decoration: underline dotted var(--tinta3); text-underline-offset: 3px; }
+#pgVnFisico .vnf-mat2 tr.vnf-sub a:hover { color: var(--coral); }
+#pgVnFisico .vnf-mat2 tr.vnf-sub .vnf-z { font-weight: 600; font-size: 10.5px; color: var(--tinta2); margin-left: 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#pgVnFisico .vnf-mat2 tr.vnf-sub small { display: block; color: var(--tinta3); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 23/12: lista dos titulares por letra em três colunas (subiu | meio de tabela | caiu) */
+.b16-box .b16-cols { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 14px; margin-top: 8px; align-items: start; }
+.b16-box .b16-col { border: 1px solid var(--borda2); border-radius: 8px; padding: 6px 9px; min-width: 0; }
+.b16-box .b16-col.on { border-color: var(--coral); box-shadow: inset 0 0 0 1px var(--coral); }
+.b16-box .b16-col h5 { margin: 0 0 5px; font-size: 12px; font-weight: 500; color: var(--tinta2); white-space: nowrap; }
+.b16-box .b16-col h5 b { color: var(--tinta); }
+.b16-box .b16-col h5 i { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; color: #fff; margin-right: 4px; }
+.b16-box .b16-col > div { display: grid; grid-template-columns: 1fr; gap: 2px 16px; }
+.b16-box .b16-col.b16-larga > div { grid-template-columns: 1fr 1fr; }
+.b16-box .b16-col span { font-size: 12px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b16-box .b16-col em { color: var(--tinta3); font-style: normal; font-size: 10.5px; }
+@media (max-width: 900px) { .b16-box .b16-cols { grid-template-columns: 1fr; } }

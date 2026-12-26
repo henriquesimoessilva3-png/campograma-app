@@ -1,0 +1,161 @@
+/* Campograma app — aparência da versão dos clubes (Rio Ave, Olympiacos, Nottingham Forest). Scout Center, 25/12/2026.
+   Entra DEPOIS das folhas de estilo do app (o servidor põe no fim do <head>). As marcas de duas chaves (cor, fundo,
+   faixa_desenho...) são preenchidas pelo servidor com o clube (clubes.json). A aba Santa Cruz não usa este arquivo.
+
+   Pedido do Henrique (25/12, 19h47): "faça o layout em relação ao Rio Ave, não só troque o símbolo [...] coloca as cores
+   do Rio Ave; o outro, as cores do Olympiacos; o outro, as cores do Nottingham Forest. Faça com ligação ao time." */
+
+/* ============ 1. AS CORES DO CLUBE ============
+   O app pinta tudo o que é "marca" (botão principal, aba aberta, etiqueta da posição, seleção) com --coral, o vermelho do
+   Santa Cruz. Aqui --coral passa a ser a cor do clube. */
+:root {
+  --clube: #dd0000; --clube-cl: #ff5f52; --clube-esc: #8a0000; --clube-vivo: #f21b12;
+  --clube-faixa: #c90000; --clube-linha: #ffffff;
+  --coral: var(--clube); --coral-cl: var(--clube-cl); --coral-esc: var(--clube-esc);
+  /* fundos do tema escuro puxados para a cor do clube (o tema claro continua o do app) */
+  --fundo: #0d0d0f; --fundo2: #151517; --fundo3: #1d1d20; --borda: #2a2a2f; --borda2: #3b3b42;
+  --linha-tab: #2a2a2f; --barra-rolagem: #3b3b42;
+  --pos-bg: color-mix(in srgb, var(--clube) 9%, #141a22);
+  --card-bg: linear-gradient(180deg, color-mix(in srgb, var(--clube) 7%, #151a23f2), color-mix(in srgb, var(--clube) 5%, #10141bf5));
+  --trilho: color-mix(in srgb, var(--clube) 5%, #0a0c10);
+  --input-bg: color-mix(in srgb, var(--clube) 7%, #20262f); --input-bg-hover: color-mix(in srgb, var(--clube) 9%, #252c37);
+  --bt-hover: color-mix(in srgb, var(--clube) 12%, #2a3342); --bt-hover-borda: color-mix(in srgb, var(--clube) 18%, #475062);
+}
+
+/* ============ 2. A FAIXA DO TOPO ============
+   Cor do clube de ponta a ponta. Na ponta esquerda, atrás do escudo, o desenho da camisa (listras do Rio Ave e do
+   Olympiacos; ondas do rio Trent, do escudo do Forest), que some aos poucos para não brigar com o texto. */
+.topo, body.claro .topo {
+  background: linear-gradient(90deg, transparent 0, var(--clube-faixa) 240px), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='14' viewBox='0 0 44 14'><path d='M0 7c7.3-7 14.7 7 22 0s14.7 7 22 0' fill='none' stroke='white' stroke-opacity='.34' stroke-width='2.2'/></svg>") 0 4px / 44px 14px repeat, var(--clube-faixa) !important;
+  border-bottom-color: transparent; color: #fff;
+}
+.topo::after, body.claro .topo::after { background: var(--clube-linha) !important; height: 3px; bottom: -2px; }
+/* escudo numa chapa branca: aparece igual em qualquer cor de faixa (o do Forest é vermelho sobre vermelho) */
+.topo .escudo { width: 44px; height: 44px; padding: 0; box-sizing: border-box; background: #fff; border-radius: 50%; filter: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); overflow: hidden; }
+/* tamanho em pixels, e não em %: os escudos são mais altos que largos (139 x 181) e, com altura em %, a imagem crescia
+   para fora da chapa por baixo ("fora do esquadro", Henrique, 25/12, 20h36). 31 px cabe inteiro dentro do círculo de 44. */
+.topo .escudo img { width: 31px; height: 31px; object-fit: contain; }
+.topo .marca-txt h1 { color: #fff; font-size: 16px; letter-spacing: 0; }
+.topo .nome-grupo { color: rgba(255, 255, 255, .84); font-size: 10.5px; width: 190px; }
+.topo .nome-grupo:hover { color: #fff; border-color: rgba(255, 255, 255, .4); background: rgba(0, 0, 0, .18); }
+.topo .nome-grupo:focus { color: var(--tinta); border-color: #fff; }
+.topo .kpi .r { color: rgba(255, 255, 255, .74); }
+.topo .kpi .v { color: #fff; }
+/* botões sobre a faixa: escuros e translúcidos; o Salvar é branco com a cor do clube */
+.topo .acoes .bt { background-color: rgba(0, 0, 0, .30); border-color: rgba(255, 255, 255, .28); color: #fff; }
+.topo .acoes .bt:hover { background-color: rgba(0, 0, 0, .46); border-color: rgba(255, 255, 255, .55); }
+.topo .acoes .bt.primario { background-color: #fff; border-color: #fff; color: var(--clube-esc); font-weight: 700; }
+.topo .acoes .bt.primario:hover { background-color: #eef1f4; }
+.topo .acoes select.bt option { color: #111; background: #fff; }
+
+/* ============ 3. VERMELHO DE "NEGATIVO" E DE "PERIGO" NÃO MUDA COM O CLUBE ============
+   No app, alguns avisos também usam --coral (abaixo da régua, estouro, erro, "não", tirar do elenco). Com a cor do clube no
+   lugar, eles virariam verde no Rio Ave. Aqui voltam ao vermelho fixo. Regra do Henrique: vermelho só para o que é
+   negativo ou contra. Ao trocar a versão do app (versao.json), conferir se apareceu aviso novo com --coral. */
+.orc-kpi .val.estouro, .kpi .v.estouro { color: #ef3f5c; }
+.pos.estourada { border-color: #c8102e; box-shadow: 0 0 0 1px #8d0a20, 0 6px 18px #0007; }
+.fi-linha.abaixo .fi-barra i { background: #c8102e; }
+.fi-leg i.r { background: #c8102e; }
+.fc-luz.erro { background: #c8102e; }
+.rk-legenda i.erro { background: #c8102e; }
+.fi-amostra.grave { background: color-mix(in srgb, #ef3f5c 18%, transparent); color: #ef3f5c; border-color: color-mix(in srgb, #ef3f5c 50%, transparent); }
+body.claro .fi-amostra.grave { color: #c8102e; }
+.ind-aval.nao { color: #ef3f5c; border-color: color-mix(in srgb, #ef3f5c 45%, transparent); background: color-mix(in srgb, #ef3f5c 12%, transparent); }
+body.claro .ind-aval.nao { color: #c8102e; }
+.fb-off, .fb-on.bloq { color: #ef3f5c; }
+body.claro .fb-on.bloq { color: #c8102e; }
+.sc-dif.cai { color: #c8102e; }
+.sc-barra.cai { background: #c8102e; }
+.pt-tarja { border-left-color: #c8102e; }
+body.claro .pt-tarja > b, body.claro .pt-erro b { color: #8d0a20; }
+.pt-cf-taxa { color: #ef3f5c; }
+body.claro .pt-cf-taxa { color: #c8102e; }
+.pt-tab tr.pt-linha-sorte td { border-top-color: #c8102e; }
+.sb-falta { border-left-color: #c8102e; }
+.sb-falta h3 { color: #ef3f5c; }
+body.claro .sb-falta h3 { color: #c8102e; }
+#vntQuadros .vnt-seta.r { background: #c8102e; }
+#vntQuadros .vnt-tab tbody th .vnt-dist b.r { color: #ef3f5c; }
+.sq-leg i.r { background: #ef3f5c; }
+.sq-res.sq-selo b.r { color: #ef3f5c; }
+.car-bar.car-menos i { background: #c8102e; }
+.car-tag.c { color: #ef3f5c; }
+#fsPainelEstudo .fse-bar.neg { background: #ef3f5c; }
+.dt-tag.cl { border-color: #c8102e; }
+/* tirar do elenco, fechar, apagar: continua vermelho ao passar o mouse */
+.jog-x:hover, .sub-h .x:hover { color: #ef3f5c; }
+.emp-x:hover, .menu-tirar:hover, .fs-chip-x:hover, .fs-foco-x:hover, .fs-palco [data-tirar]:hover { background: #c8102e; border-color: #c8102e; color: #fff; }
+/* telas que pintam uma escala vermelho-âmbar-verde direto no desenho (static/fs_visoes.js): o vermelho delas é o fixo */
+[class*="fs-vis"] { --coral: #c8102e; --coral-cl: #ef3f5c; --coral-esc: #8d0a20; }
+
+/* ============ 4. MARCA EM TRECHOS QUE O APP ESCREVEU COM A COR FIXA ============ */
+.bt.primario:hover, .fc-add:hover { background: var(--clube-vivo); }
+.rk-zona.on { box-shadow: 0 0 8px color-mix(in srgb, var(--clube-vivo) 50%, transparent); }
+.rk-abas button.on, .es-linha.on td { background: color-mix(in srgb, var(--clube-vivo) 9%, transparent); }
+.amostra.tit { background: color-mix(in srgb, var(--clube) 12%, transparent); border-color: color-mix(in srgb, var(--clube) 30%, transparent); border-left-color: color-mix(in srgb, var(--clube) 30%, transparent); }
+/* o primeiro de cada posição (titular): fundo de leve na cor do clube, no lugar do rosado do Santa Cruz */
+.jog.titular, body.claro .jog.titular { background: color-mix(in srgb, var(--clube) 9%, #fff); border-color: color-mix(in srgb, var(--clube) 36%, #fff); }
+.jog.titular .jog-nome .idade { background: color-mix(in srgb, var(--clube) 11%, transparent); color: var(--clube-esc); }
+@media print {
+  .imp-topo { border-bottom-color: var(--clube) !important; }
+  .sigla { background: var(--clube) !important; color: #fff !important; }
+  table.imp th { background: var(--clube); }
+  table.imp tr.total td { background: color-mix(in srgb, var(--clube) 8%, #fff); border-top-color: var(--clube); }
+}
+
+/* ============ 5. CARDS ============
+   No app do Santa Cruz, "estrangeiro" é quem não é brasileiro (ocupa vaga de estrangeiro na Série B): card creme e etiqueta
+   âmbar de aviso. Para Rio Ave, Olympiacos e Forest quase todo mundo cairia nisso, então a nacionalidade fica só como
+   informação: etiqueta neutra e card da cor dos outros. */
+.jog.estrangeiro, .jog.estrangeiro:hover, body.claro .jog.estrangeiro { background: var(--pilula); }
+.jog.estrangeiro.titular, body.claro .jog.estrangeiro.titular { background: color-mix(in srgb, var(--clube) 9%, #fff); }
+.selo-ex { background: #e3e8ef; color: #27313f; border-color: #c2ccd9; }
+/* salário do card e orçamento: são os do Santa Cruz (em reais, com encargos do Brasil). Ficam escondidos nos clubes até
+   serem adaptados; o nome do jogador ganha o espaço (a conta de quantas letras cabem está em regras.json, NAO_NOME). */
+.jog .jog-sal { display: none !important; }
+.kpis .kpi:nth-child(1), .kpis .kpi:nth-child(2), .kpis .kpi:nth-child(3), .kpis .kpi:nth-child(4),
+.kpis .kpi:nth-child(6), .kpis .kpi:nth-child(7), .kpis .kpi.barra-wrap, #btOrcamento, .pos .pos-pe, .pos .pos-estr { display: none !important; }
+
+/* ============ 6. O QUE NÃO VALE AQUI E JANELAS ============ */
+/* aqui não há conta do Google: o que é salvo fica no Scout Center deste computador */
+#fbSair { display: none !important; }
+/* Janela "Físico e técnico do jogador" (＋ físico/técnico): Cancelar e Salvar ficam sempre à vista; quem rola é o miolo.
+   No app, a busca automática vai enchendo o alto da janela e empurrava os botões para baixo (pedido do Henrique, 25/12, 20h). */
+#modalDados .modal-cx { overflow: hidden !important; }
+#modalDados .modal-cx > .filtros { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; flex-wrap: nowrap; }
+#modalDados .modal-cx > .filtros > * { flex-shrink: 0; }
+#modalDados .modal-cx > .modal-topo, #modalDados .modal-cx > .modal-pe { flex: none; }
+/* os botões soltos no canto (Consulta e Print) não ficam por cima de uma janela aberta */
+body:has(.modal.aberto) #btConsultaRapida, body:has(.modal.aberto) #btPrintAlta { display: none !important; }
+
+/* ── clínica (25/12): quadro "Lesões" na ficha e a lista ao clicar ── */
+.fi-dado.fi-les{cursor:pointer;flex:1.6}
+.fi-dado.fi-les:hover .v{text-decoration:underline}
+.fi-dado.les-agora .v{display:inline-block;background:#c0392b;color:#fff;border-radius:5px;padding:1px 8px;margin-top:1px}
+#lesLista{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#lesLista .ll-cx{background:var(--fundo2,#1b1d21);color:var(--tinta,#eee);border:1px solid var(--borda,#444);border-radius:10px;max-width:760px;width:100%;max-height:86vh;overflow-y:auto;overflow-x:hidden;padding:14px 18px;font-size:13px}
+#lesLista .ll-t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+#lesLista .ll-t button{background:none;border:0;color:inherit;font-size:22px;cursor:pointer;line-height:1;padding:2px 8px}
+#lesLista .ll-r{margin:6px 0 10px}#lesLista .ll-r b{font-size:17px}
+#lesLista table{width:100%;border-collapse:collapse}
+#lesLista th{text-align:left;font-size:11px;opacity:.7;padding:4px 8px 4px 0;border-bottom:1px solid var(--borda,#444)}
+#lesLista td{padding:5px 8px 5px 0;border-bottom:1px solid var(--borda,#333);vertical-align:top}
+#lesLista .n{text-align:right;font-variant-numeric:tabular-nums;padding-right:14px}
+#lesLista tr.doe{opacity:.55}#lesLista tr.ab td{color:#ff7a6b;font-weight:700}
+#lesLista .ll-p{margin-top:10px;font-size:11.5px;opacity:.75}
+
+/* 26/12: campo que se ajusta ao elenco (clube_base.js, campoCheio) */
+.campo.sc-cheio .pos{max-width:none!important}
+.campo.sc-cheio .jogs{display:grid!important;grid-auto-flow:column;align-content:start}
+.campo.sc-cheio .jog{min-width:0}
+/* os botões do cartão (telefone, +, menu, ×) aparecem ao passar o mouse; o lugar deles fica para o nome */
+.campo.sc-cheio .jog{position:relative;grid-template-columns:minmax(0,1fr)!important}
+.campo.sc-cheio .jog .jog-nome,.campo.sc-cheio .jog .jog-meta{grid-column:1!important;min-width:0;width:auto!important;max-width:100%!important;padding-right:0!important;margin-right:0!important}
+.campo.sc-cheio .jog>button{position:absolute!important;top:50%!important;bottom:auto!important;left:auto!important;transform:translateY(-50%);opacity:0;pointer-events:none;background:#fff!important;border-radius:5px;box-shadow:0 0 0 1px #00000018;z-index:3;margin:0!important}
+.campo.sc-cheio .jog:hover>button,.campo.sc-cheio .jog:focus-within>button{opacity:1;pointer-events:auto}
+.campo.sc-cheio .jog>button:nth-last-of-type(1){right:4px!important}.campo.sc-cheio .jog>button:nth-last-of-type(2){right:25px!important}
+.campo.sc-cheio .jog>button:nth-last-of-type(3){right:46px!important}.campo.sc-cheio .jog>button:nth-last-of-type(4){right:67px!important}
+
+/* 26/12: botão "campogramas" (com a estrela) no topo da ficha */
+#fiCg{display:inline-flex;align-items:center;white-space:nowrap}
+#fiCg .ajx{margin-right:7px}
