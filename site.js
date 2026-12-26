@@ -10,7 +10,7 @@
   /* cópia publicada + o que este navegador mudou. A mudança do visitante vale enquanto a cópia publicada daquele campograma for a mesma */
   function le(clube, col) {
     var u = RAIZ + clube + '/nuvem/' + col + '.json';
-    if (!base[u]) base[u] = F(u + '?v=202612261214').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    if (!base[u]) base[u] = F(u + '?v=202612261618').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     return Promise.all([base[u], pronto]).then(function (r) {
       var d = JSON.parse(JSON.stringify(r[0])), p = clube + '/' + col + '/', pub = {};
       Object.keys(d).forEach(function (k) { pub[k] = (d[k] && d[k].atualizado) || ''; });
@@ -34,12 +34,16 @@
       var u = typeof a === 'string' ? a : a && a.url, x = new URL(u, location.href);
       if (x.origin === location.origin && x.pathname.indexOf(RAIZ) === 0) {
         if (/\/nuvem\//.test(x.pathname)) return nuvem(x.pathname + x.search, op);
-        if (x.pathname === RAIZ + 'api/estado') return F(RAIZ + 'estado.json?v=202612261214');
+        if (x.pathname === RAIZ + 'api/estado') return F(RAIZ + 'estado.json?v=202612261618');
         var m = new RegExp('^' + RAIZ + '([^/]+)/((?:static|dados)/.*)$').exec(x.pathname);
         if (m && m[1] !== 'comum' && PROPRIO.indexOf(m[2]) < 0) return F(RAIZ + 'comum/' + m[2] + x.search, op);
       }
     } catch (e) {}
     return F(a, op);
   };
+  /* memória do navegador cheia (os sites da conta dividem 5 MB): o campograma da tela não fica guardado, mas o aviso "já abri o padrão"
+     ficava, e a segunda visita abria o campo vazio. Sem campograma guardado, o aviso não vale. */
+  try { var S = Storage.prototype, g = S.getItem, A = 'sc2027_padrao_aberto'; S.getItem = function (c) {
+    c = String(c); if (c.slice(-A.length) === A && g.call(this, c.slice(0, -A.length) + 'sc2027_estado') === null) return null; return g.call(this, c); }; } catch (e) {}
   window.CAMPO_SITE = 1;
 })();

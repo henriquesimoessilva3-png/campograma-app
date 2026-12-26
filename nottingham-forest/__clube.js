@@ -193,8 +193,7 @@ window.CLUBE = {"nome": "Nottingham Forest", "liga": "Inglaterra A", "liga_rot":
   window.addEventListener('storage', function (e) { if (e.key !== 'cgapp_caixa' || !e.newValue) return; try { var m = JSON.parse(e.newValue); if (m.c === C.id && estado.id === m.g) caixa(0); } catch (x) {} });
 
   /* 8) clínica (25/12, 22h: "dá uma geral nas informações físicas, técnicas, clínicas e de clubes"): quadro "Lesões" na linha do
-        contrato da ficha; clicar abre a lista dos últimos 5 anos. Dados: dados/clinica.json (_fonte/carga/clinica.py: Noisefeed no
-        Brasil A, Transfermarkt fora). Vermelho só quando está machucado agora. A regra no app.js só chama window.clinicaCelula(j). */
+        contrato da ficha; clicar abre a lista dos últimos 5 anos. Dados: dados/clinica.json (_fonte/carga/clinica.py: Transfermarkt). Vermelho só quando está machucado agora. A regra no app.js só chama window.clinicaCelula(j). */
   var CLI = null;
   fetch(RAIZ + 'dados/clinica.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { CLI = d; }).catch(function () {});
   var MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -211,7 +210,7 @@ window.CLUBE = {"nome": "Nottingham Forest", "liga": "Inglaterra A", "liga_rot":
   window.clinicaCelula = function (j) { return (j && j.emp && j.emp_de ? [['Empréstimo até', mesAn(j.emp_ate), 'vínculo com o ' + j.emp_de, '']] : []).concat(lesaoCelula(j)); };
   function lesaoCelula(j) {
     if (!CLI) return [];
-    var v = quem(j); if (!v) return [['Lesões', '—', 'ainda não conferido', '']];
+    var v = quem(j); if (!v) return [['Lesões', '—', 'sem dado nesta versão', '']];
     var c = conta(v), u = c.les[0], fonte = v.f + (v.em2 ? ' + Transfermarkt' : '');
     if (!c.les.length) return [['Lesões (5 anos)', 'sem registro', fonte + ' · ' + br(v.em2 || v.em), ' fi-les']];
     var velho = Date.now() - new Date(v.em2 || v.em) > 12096e5;      /* conferido há mais de 14 dias: diz a data */
